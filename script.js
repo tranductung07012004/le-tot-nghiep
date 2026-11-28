@@ -4,11 +4,9 @@
 const INVITE = {
   graduateName: "Trần Đức Tùng",
   signature: "Đức Tùng",                        // tên ký cuối thiệp
-  school: "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM",
-  classOf: "Khóa 2022 – 2026",
 
   // Thời gian sự kiện (định dạng YYYY-MM-DDTHH:mm, giờ Việt Nam)
-  eventStart: "2026-12-20T09:00",
+  eventStart: "2026-12-06T09:00",
   durationHours: 2,                           // 09:00 – 11:00
 
   venue: "Trường Đại học Khoa học Tự nhiên",
@@ -57,8 +55,6 @@ function fillContent() {
   $("#guest-name").textContent = guest;
   $("#guest-line-env").textContent = guest !== INVITE.defaultGuest ? `Gửi ${guest}` : "";
   $("#grad-name").textContent = INVITE.graduateName;
-  $("#grad-school").textContent = INVITE.school;
-  $("#class-of").textContent = INVITE.classOf;
   $("#signature").textContent = INVITE.signature;
   $("#event-venue").textContent = INVITE.venue;
   $("#event-address").textContent = INVITE.address;
@@ -95,7 +91,6 @@ function setupEnvelope() {
       $("#card").classList.remove("hidden");
       window.scrollTo(0, 0);
       observeReveal();
-      burstConfetti();
     }, 2200);
   };
 
@@ -199,7 +194,6 @@ function setupRSVP() {
       const answer = chip.dataset.answer;
       apply(answer);
       try { localStorage.setItem(KEY, answer); } catch (_) {}
-      if (answer === "yes") burstConfetti(120);
     })
   );
   try {
@@ -249,77 +243,6 @@ function startSky() {
   addEventListener("resize", resize);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) draw();
 }
-
-/* ---------- Pháo giấy ---------- */
-const confetti = (() => {
-  const canvas = $("#confetti");
-  const ctx = canvas.getContext("2d");
-  const colors = ["#2f6fe0", "#5b95f5", "#bcd5ff", "#ffffff", "#f2c86b", "#0f3577"];
-  let pieces = [];
-  let running = false;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  const resize = () => {
-    canvas.width = innerWidth * dpr;
-    canvas.height = innerHeight * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  resize();
-  addEventListener("resize", resize);
-
-  const loop = () => {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    pieces = pieces.filter((p) => p.y < innerHeight + 20 && p.life > 0);
-    for (const p of pieces) {
-      p.vy += 0.12;
-      p.vx *= 0.99;
-      p.x += p.vx;
-      p.y += p.vy;
-      p.rot += p.vr;
-      p.life -= 1;
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.fillStyle = p.color;
-      ctx.globalAlpha = Math.min(1, p.life / 40);
-      if (p.shape === "rect") {
-        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
-      } else {
-        ctx.beginPath();
-        ctx.arc(0, 0, p.size / 3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-    if (pieces.length) requestAnimationFrame(loop);
-    else running = false;
-  };
-
-  return (count = 180) => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const origins = [innerWidth * 0.15, innerWidth * 0.5, innerWidth * 0.85];
-    for (let i = 0; i < count; i++) {
-      const ox = origins[i % origins.length];
-      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.3;
-      const speed = Math.random() * 9 + 7;
-      pieces.push({
-        x: ox,
-        y: innerHeight + 10,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed * 1.3,
-        rot: Math.random() * Math.PI,
-        vr: (Math.random() - 0.5) * 0.3,
-        size: Math.random() * 8 + 6,
-        color: colors[(Math.random() * colors.length) | 0],
-        shape: Math.random() > 0.3 ? "rect" : "dot",
-        life: 260,
-      });
-    }
-    if (!running) { running = true; loop(); }
-  };
-})();
-
-function burstConfetti(count) { confetti(count); }
 
 /* ---------- Khởi chạy ---------- */
 fillContent();
