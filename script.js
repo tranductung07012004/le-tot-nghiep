@@ -57,13 +57,14 @@ const WEEKDAYS = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ n
 
 const eventDate = new Date(INVITE.eventStart);
 
-const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const capitalize = (s) => s.charAt(0).toLocaleUpperCase("vi") + s.slice(1);
+const titleCase = (s) => s.split(" ").map(capitalize).join(" ");
 
 function readGuest() {
   const q = new URLSearchParams(location.search);
-  const clean = (s) => (s || "").replace(/[-_+]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+  const clean = (s) => (s || "").normalize("NFC").replace(/[-_+]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
   const slug = (s) => s.split(" ").map(encodeURIComponent).join("-");
-  const name = clean(q.get("to"));
+  const name = titleCase(clean(q.get("to")));
   const pronoun = clean(q.get("x")).toLowerCase();
   // Đổi địa chỉ trên thanh URL về dạng đẹp: /le-tot-nghiep/Anh-Minh/anh
   if (name && location.protocol.startsWith("http")) {
@@ -78,6 +79,8 @@ function readGuest() {
   return {
     name: name || (pronoun ? capitalize(pronoun) : INVITE.defaultGuest),
     pronoun: pronoun || INVITE.defaultPronoun,
+    // "… có một lời mời đặc biệt": xưng hô nếu có, không thì dùng tên
+    hint: pronoun ? capitalize(pronoun) : name || capitalize(INVITE.defaultPronoun),
   };
 }
 const guest = readGuest();
@@ -85,7 +88,7 @@ const guest = readGuest();
 /* ---------- Đổ dữ liệu ---------- */
 function fillContent() {
   $("#guest-name").textContent = guest.name;
-  $("#hint-guest").textContent = capitalize(guest.pronoun);
+  $("#hint-guest").textContent = guest.hint;
   $("#grad-name").textContent = INVITE.graduateName;
   $("#signature").textContent = INVITE.signature;
   $("#event-venue").textContent = INVITE.venue;
