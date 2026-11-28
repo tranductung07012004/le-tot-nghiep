@@ -316,7 +316,6 @@ canvas#sky { z-index: 0; }
 }
 .contact-half + .contact-half { border-left: 1px solid var(--blue-100); }
 a.contact-half[href]:hover { background: var(--blue-100); }
-.contact-half.no-link { cursor: default; }
 .fb-text { font-size: 14px; font-weight: 500; color: var(--navy-800); line-height: 1.4; }
 .d-icon {
   flex: none;

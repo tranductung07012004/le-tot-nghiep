@@ -13,7 +13,6 @@ const INVITE = {
   address: "227 Nguyễn Văn Cừ, Phường Chợ Quán (Quận 5 cũ), TP. Hồ Chí Minh",
 
   contactPhone: "0917669258",
-  facebookUrl: "",           // dán link Facebook vào đây, vd: "https://www.facebook.com/ten.cua.ban"
 
   // Nơi gửi xe, xếp theo thứ tự ưu tiên
   parking: [
@@ -89,8 +88,6 @@ function fillContent() {
   $("#event-address").textContent = INVITE.address;
   $("#sign-guest").textContent = guest.pronoun;
   $("#contact-link").href = `tel:${INVITE.contactPhone}`;
-  if (INVITE.facebookUrl) $("#fb-link").href = INVITE.facebookUrl;
-  else $("#fb-link").classList.add("no-link");
   $("#contact-phone").textContent = INVITE.contactPhone.replace(/(\d{4})(\d{3})(\d+)/, "$1 $2 $3");
 
   const list = $("#parking-list");
