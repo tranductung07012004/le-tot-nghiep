@@ -298,6 +298,26 @@ canvas#sky { z-index: 0; }
   transition: border-color .2s ease, transform .2s ease;
 }
 .detail-wide:hover { border-color: var(--blue-400); transform: translateY(-1px); }
+
+.contact-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
+}
+.contact-split:hover { transform: none; border-color: var(--blue-100); }
+.contact-half {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+  transition: background .2s ease;
+}
+.contact-half + .contact-half { border-left: 1px solid var(--blue-100); }
+a.contact-half[href]:hover { background: var(--blue-100); }
+.contact-half.no-link { cursor: default; }
+.fb-text { font-size: 14px; font-weight: 500; color: var(--navy-800); line-height: 1.4; }
 .d-icon {
   flex: none;
   width: 40px; height: 40px;
