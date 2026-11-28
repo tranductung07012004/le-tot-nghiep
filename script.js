@@ -7,13 +7,10 @@ const INVITE = {
 
   // Thời gian sự kiện (định dạng YYYY-MM-DDTHH:mm, giờ Việt Nam)
   eventStart: "2026-12-06T09:00",
-  durationHours: 2,                           // 09:00 – 11:00
+  durationHours: 2,                           // 09:00 – 11:00 (hiển thị giờ kết thúc)
 
   venue: "Trường Đại học Khoa học Tự nhiên",
   address: "227 Nguyễn Văn Cừ, Phường Chợ Quán (Quận 5 cũ), TP. Hồ Chí Minh",
-  mapUrl:
-    "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent("Trường Đại học Khoa học Tự nhiên, 227 Nguyễn Văn Cừ, TP. Hồ Chí Minh"),
 
   contactPhone: "0917669258",
 
@@ -39,9 +36,6 @@ const INVITE = {
       query: "Trường Đại học Khoa học Tự nhiên, 227 Nguyễn Văn Cừ, TP. Hồ Chí Minh",
     },
   ],
-
-  message:
-    "Sự hiện diện của bạn là niềm vinh hạnh và là món quà ý nghĩa nhất đối với mình trong ngày đặc biệt này.",
 
   defaultGuest: "Bạn",
 };
@@ -76,13 +70,12 @@ const guest = readGuest();
 /* ---------- Đổ dữ liệu ---------- */
 function fillContent() {
   $("#guest-name").textContent = guest;
-  $("#guest-line-env").textContent = guest !== INVITE.defaultGuest ? `Gửi ${guest}` : "";
+  $("#hint-guest").textContent = guest;
   $("#grad-name").textContent = INVITE.graduateName;
   $("#signature").textContent = INVITE.signature;
   $("#event-venue").textContent = INVITE.venue;
   $("#event-address").textContent = INVITE.address;
   $("#sign-guest").textContent = guest === INVITE.defaultGuest ? "bạn" : guest;
-  $("#btn-map").href = INVITE.mapUrl;
   $("#contact-link").href = `tel:${INVITE.contactPhone}`;
   $("#contact-phone").textContent = INVITE.contactPhone.replace(/(\d{4})(\d{3})(\d+)/, "$1 $2 $3");
 
@@ -192,37 +185,6 @@ function startCountdown() {
   }
 }
 
-/* ---------- Thêm vào lịch (.ics) ---------- */
-function setupCalendar() {
-  const toICS = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  $("#btn-calendar").addEventListener("click", () => {
-    const end = new Date(eventDate.getTime() + INVITE.durationHours * 3600 * 1000);
-    const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Graduation Invite//VI",
-      "BEGIN:VEVENT",
-      `UID:${Date.now()}@graduation-invite`,
-      `DTSTAMP:${toICS(new Date())}`,
-      `DTSTART:${toICS(eventDate)}`,
-      `DTEND:${toICS(end)}`,
-      `SUMMARY:Lễ tốt nghiệp của ${INVITE.graduateName}`,
-      `LOCATION:${INVITE.venue}\\, ${INVITE.address.replace(/,/g, "\\,")}`,
-      `DESCRIPTION:${INVITE.message.replace(/,/g, "\\,")}`,
-      "END:VEVENT",
-      "END:VCALENDAR",
-    ].join("\r\n");
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "le-tot-nghiep.ics";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  });
-}
-
 /* ---------- Bầu trời lấp lánh ---------- */
 function startSky() {
   const canvas = $("#sky");
@@ -269,5 +231,4 @@ function startSky() {
 fillContent();
 setupEnvelope();
 startCountdown();
-setupCalendar();
 startSky();

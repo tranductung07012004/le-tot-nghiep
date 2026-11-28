@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thiệp Mời Tốt Nghiệp</title>
-  <meta name="description" content="Trân trọng kính mời bạn đến dự lễ tốt nghiệp tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM" />
+  <meta name="description" content="Trân trọng kính mời đến dự lễ tốt nghiệp của Trần Đức Tùng tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM" />
   <meta property="og:title" content="🎓 Thiệp mời lễ tốt nghiệp – Trần Đức Tùng" />
-  <meta property="og:description" content="Trân trọng kính mời bạn đến dự lễ tốt nghiệp tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM" />
+  <meta property="og:description" content="Trân trọng kính mời đến dự lễ tốt nghiệp của Trần Đức Tùng tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM" />
   <meta property="og:image" content="https://tranductung07012004.github.io/le-tot-nghiep/assets/logo-hcmus.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/logo-hcmus.png" />
@@ -23,7 +23,7 @@
 
   <!-- ===== Màn hình phong bì ===== -->
   <section id="envelope-screen" class="envelope-screen">
-    <p class="hint-top">Bạn có một lời mời đặc biệt</p>
+    <p class="hint-top"><span id="hint-guest">Bạn</span> có một lời mời đặc biệt</p>
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Mở thiệp mời">
       <div class="env-back"></div>
       <div class="env-letter">
@@ -34,7 +34,6 @@
       <div class="env-flap"></div>
       <div class="env-seal"></div>
     </div>
-    <p class="guest-line" id="guest-line-env"></p>
     <button class="btn-open" id="btn-open">Mở thiệp</button>
   </section>
 
@@ -99,11 +98,6 @@
         <div class="cd-box"><span id="cd-secs">00</span><small>Giây</small></div>
       </section>
       <p class="cd-done hidden" id="cd-done">🎉 Hôm nay là ngày trọng đại! 🎉</p>
-
-      <div class="actions reveal">
-        <a class="btn" id="btn-map" href="#" target="_blank" rel="noopener">Xem bản đồ</a>
-        <button class="btn btn-outline" id="btn-calendar">Thêm vào lịch</button>
-      </div>
 
       <footer class="sign reveal">
         <p>Rất mong được gặp <span id="sign-guest">bạn</span>,</p>
