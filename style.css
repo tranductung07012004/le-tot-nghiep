@@ -189,7 +189,7 @@ canvas#sky { z-index: 0; }
     radial-gradient(circle at 100% 0, var(--blue-100) 0, transparent 40%),
     radial-gradient(circle at 0 100%, var(--blue-100) 0, transparent 40%),
     var(--white);
-  border-radius: 22px;
+  border-radius: 0;
   padding: 56px 40px 44px;
   text-align: center;
   box-shadow: 0 30px 80px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .6) inset;
@@ -199,7 +199,7 @@ canvas#sky { z-index: 0; }
   content: "";
   position: absolute; inset: 12px;
   border: 1.5px solid var(--blue-200);
-  border-radius: 14px;
+  border-radius: 0;
   pointer-events: none;
 }
 
@@ -209,10 +209,10 @@ canvas#sky { z-index: 0; }
   border: 3px solid var(--gold);
   pointer-events: none;
 }
-.corner.tl { top: 20px; left: 20px; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
-.corner.tr { top: 20px; right: 20px; border-left: 0; border-bottom: 0; border-top-right-radius: 10px; }
-.corner.bl { bottom: 20px; left: 20px; border-right: 0; border-top: 0; border-bottom-left-radius: 10px; }
-.corner.br { bottom: 20px; right: 20px; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+.corner.tl { top: 20px; left: 20px; border-right: 0; border-bottom: 0; }
+.corner.tr { top: 20px; right: 20px; border-left: 0; border-bottom: 0; }
+.corner.bl { bottom: 20px; left: 20px; border-right: 0; border-top: 0; }
+.corner.br { bottom: 20px; right: 20px; border-left: 0; border-top: 0; }
 
 .school-logo {
   display: block;
@@ -254,9 +254,15 @@ canvas#sky { z-index: 0; }
 
 .divider {
   display: flex; align-items: center; gap: 14px;
-  margin: 30px auto;
+  margin: 22px auto 14px;
   max-width: 260px;
   color: var(--gold);
+}
+.divider span {
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--muted);
 }
 .divider::before, .divider::after {
   content: ""; flex: 1; height: 1px;
@@ -288,7 +294,7 @@ canvas#sky { z-index: 0; }
 .detail {
   display: flex; gap: 12px;
   padding: 16px;
-  border-radius: 14px;
+  border-radius: 0;
   background: var(--blue-50);
   border: 1px solid var(--blue-100);
 }
@@ -304,11 +310,12 @@ canvas#sky { z-index: 0; }
   flex: none;
   width: 40px; height: 40px;
   display: grid; place-items: center;
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--white);
   box-shadow: 0 4px 10px rgba(30, 86, 179, .12);
   font-size: 18px;
 }
+.d-icon svg { width: 20px; height: 20px; color: var(--blue-600); }
 .d-label { font-size: 11px; text-transform: uppercase; letter-spacing: .15em; color: var(--muted); }
 .d-value { font-weight: 600; color: var(--navy-800); margin-top: 2px; }
 .d-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
@@ -343,7 +350,7 @@ canvas#sky { z-index: 0; }
 .cd-box {
   background: linear-gradient(160deg, var(--navy-700), var(--blue-600));
   color: var(--white);
-  border-radius: 14px;
+  border-radius: 0;
   padding: 14px 4px 10px;
   box-shadow: 0 8px 18px rgba(15, 53, 119, .25);
 }
@@ -368,7 +375,7 @@ canvas#sky { z-index: 0; }
   font-size: 14px;
   font-weight: 500;
   padding: 11px 22px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1.5px solid var(--blue-600);
   background: var(--blue-600);
   color: var(--white);
@@ -379,28 +386,6 @@ canvas#sky { z-index: 0; }
 .btn:hover { transform: translateY(-2px); background: var(--navy-700); border-color: var(--navy-700); }
 .btn-outline { background: transparent; color: var(--blue-600); }
 .btn-outline:hover { color: var(--white); }
-
-.rsvp {
-  margin-top: 30px;
-  padding-top: 24px;
-  border-top: 1px dashed var(--blue-200);
-}
-.rsvp-q { font-weight: 600; color: var(--navy-800); margin-bottom: 12px; }
-.rsvp-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-.chip {
-  font-family: var(--font-body);
-  font-size: 14px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  border: 1.5px solid var(--blue-200);
-  background: var(--white);
-  color: var(--navy-700);
-  cursor: pointer;
-  transition: all .2s ease;
-}
-.chip:hover { border-color: var(--blue-500); }
-.chip.active { background: var(--blue-500); border-color: var(--blue-500); color: var(--white); }
-.rsvp-msg { margin-top: 12px; min-height: 1.4em; color: var(--blue-600); font-size: 14px; }
 
 .sign { margin-top: 30px; color: var(--muted); font-size: 14px; }
 .signature {

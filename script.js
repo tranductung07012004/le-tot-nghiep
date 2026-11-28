@@ -223,31 +223,6 @@ function setupCalendar() {
   });
 }
 
-/* ---------- RSVP ---------- */
-function setupRSVP() {
-  const KEY = "grad-invite-rsvp";
-  const msgs = {
-    yes: `Tuyệt vời! Hẹn gặp ${guest} vào ngày hôm đó nhé 💙`,
-    no: "Không sao đâu, cảm ơn bạn đã luôn ủng hộ mình! 🤍",
-  };
-  const chips = document.querySelectorAll(".chip");
-  const apply = (answer) => {
-    chips.forEach((c) => c.classList.toggle("active", c.dataset.answer === answer));
-    $("#rsvp-msg").textContent = msgs[answer] || "";
-  };
-  chips.forEach((chip) =>
-    chip.addEventListener("click", () => {
-      const answer = chip.dataset.answer;
-      apply(answer);
-      try { localStorage.setItem(KEY, answer); } catch (_) {}
-    })
-  );
-  try {
-    const saved = localStorage.getItem(KEY);
-    if (saved) apply(saved);
-  } catch (_) {}
-}
-
 /* ---------- Bầu trời lấp lánh ---------- */
 function startSky() {
   const canvas = $("#sky");
@@ -295,5 +270,4 @@ fillContent();
 setupEnvelope();
 startCountdown();
 setupCalendar();
-setupRSVP();
 startSky();
