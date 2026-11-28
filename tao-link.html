@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tạo Link Mời</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="assets/logo-hcmus.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@700&display=swap&subset=vietnamese" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .tool { position: relative; z-index: 2; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 48px 16px; }
+    .panel { width: 100%; max-width: 560px; background: var(--white); border-radius: 22px; padding: 32px 24px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+    .panel h1 { font-family: var(--font-title); color: var(--navy-800); font-size: 28px; text-align: center; }
+    .panel p.lead { color: var(--muted); text-align: center; font-size: 14px; margin: 6px 0 22px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--navy-700); margin-bottom: 6px; }
+    textarea { width: 100%; min-height: 120px; font: inherit; font-size: 15px; padding: 12px 14px; border: 1.5px solid var(--blue-200); border-radius: 12px; resize: vertical; color: var(--text); }
+    textarea:focus { outline: none; border-color: var(--blue-500); }
+    .list { list-style: none; margin-top: 20px; display: grid; gap: 10px; }
+    .row { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--blue-50); border: 1px solid var(--blue-100); }
+    .row .info { flex: 1; min-width: 0; }
+    .row .name { font-weight: 600; color: var(--navy-800); font-size: 14px; }
+    .row a { display: block; font-size: 13px; color: var(--blue-600); overflow-wrap: anywhere; text-decoration: none; }
+    .row button { flex: none; font: inherit; font-size: 13px; padding: 8px 14px; border-radius: 999px; border: 0; background: var(--blue-600); color: #fff; cursor: pointer; }
+    .row button.ok { background: #1a8a5a; }
+    .empty { color: var(--muted); font-size: 14px; text-align: center; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <main class="tool">
+    <div class="panel">
+      <h1>Tạo link mời</h1>
+      <p class="lead">Mỗi dòng một tên khách. Bấm “Sao chép” rồi gửi link cho từng người.</p>
+      <label for="names">Danh sách khách mời</label>
+      <textarea id="names" placeholder="Anh Minh&#10;Chị Lan&#10;Thầy Hùng"></textarea>
+      <ul class="list" id="list"></ul>
+      <p class="empty" id="empty">Nhập tên để tạo link.</p>
+    </div>
+  </main>
+  <script>
+    const base = new URL("./", location.href).href; // thư mục chứa thiệp
+    const slugify = (name) => name.trim().replace(/\s+/g, "-");
+    const box = document.getElementById("names");
+    const list = document.getElementById("list");
+    const empty = document.getElementById("empty");
+
+    function render() {
+      const names = box.value.split("\n").map((s) => s.trim()).filter(Boolean);
+      list.innerHTML = "";
+      empty.hidden = names.length > 0;
+      names.forEach((name) => {
+        const url = base + encodeURI(slugify(name));
+        const li = document.createElement("li");
+        li.className = "row";
+        li.innerHTML = '<div class="info"><div class="name"></div><a target="_blank" rel="noopener"></a></div><button type="button">Sao chép</button>';
+        li.querySelector(".name").textContent = name;
+        const a = li.querySelector("a");
+        a.href = url;
+        a.textContent = decodeURI(url);
+        const btn = li.querySelector("button");
+        btn.addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(url); }
+          catch (_) {
+            const t = document.createElement("textarea");
+            t.value = url; document.body.appendChild(t); t.select();
+            document.execCommand("copy"); t.remove();
+          }
+          btn.textContent = "Đã chép ✓"; btn.classList.add("ok");
+          setTimeout(() => { btn.textContent = "Sao chép"; btn.classList.remove("ok"); }, 1500);
+        });
+        list.appendChild(li);
+      });
+      try { localStorage.setItem("invite-names", box.value); } catch (_) {}
+    }
+
+    try { box.value = localStorage.getItem("invite-names") || ""; } catch (_) {}
+    box.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>

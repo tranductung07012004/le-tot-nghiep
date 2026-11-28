@@ -221,7 +221,12 @@ canvas#confetti { z-index: 50; }
 .corner.bl { bottom: 20px; left: 20px; border-right: 0; border-top: 0; border-bottom-left-radius: 10px; }
 .corner.br { bottom: 20px; right: 20px; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
 
-.cap-icon { color: var(--navy-700); margin-bottom: 10px; }
+.school-logo {
+  display: block;
+  width: 110px;
+  height: auto;
+  margin: 0 auto 14px;
+}
 
 .eyebrow {
   letter-spacing: .3em;
@@ -305,6 +310,14 @@ canvas#confetti { z-index: 50; }
   background: var(--blue-50);
   border: 1px solid var(--blue-100);
 }
+.detail-wide {
+  grid-column: 1 / -1;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.detail-wide:hover { border-color: var(--blue-400); transform: translateY(-1px); }
 .d-icon {
   flex: none;
   width: 40px; height: 40px;

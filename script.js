@@ -5,16 +5,20 @@ const INVITE = {
   graduateName: "Nguyễn Văn A",
   signature: "Văn A",                         // tên ký cuối thiệp
   major: "Ngành Công nghệ Thông tin",
-  school: "Trường Đại học ABC",
+  school: "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM",
   classOf: "Khóa 2022 – 2026",
 
   // Thời gian sự kiện (định dạng YYYY-MM-DDTHH:mm, giờ Việt Nam)
   eventStart: "2026-12-20T08:00",
   durationHours: 3,
 
-  venue: "Hội trường A",
-  address: "Số 1 Đường ABC, Quận XYZ, Hà Nội",
-  mapUrl: "https://maps.google.com/?q=Hoi+truong+A+Ha+Noi",
+  venue: "Trường Đại học Khoa học Tự nhiên",
+  address: "227 Nguyễn Văn Cừ, Phường Chợ Quán (Quận 5 cũ), TP. Hồ Chí Minh",
+  mapUrl:
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent("Trường Đại học Khoa học Tự nhiên, 227 Nguyễn Văn Cừ, TP. Hồ Chí Minh"),
+
+  contactPhone: "0917669258",
 
   message:
     "Sự hiện diện của bạn là niềm vinh hạnh và là món quà ý nghĩa nhất đối với mình trong ngày đặc biệt này.",
@@ -22,7 +26,11 @@ const INVITE = {
   defaultGuest: "Bạn",
 };
 /* =========================================================
-   Cá nhân hóa tên khách qua link:  index.html?to=Tên%20Khách
+   Cá nhân hóa tên khách qua link (cả 2 kiểu đều được):
+     .../le-tot-nghiep/Anh-Minh        (dấu - thay cho khoảng trắng)
+     .../le-tot-nghiep/?to=Anh Minh
+   Kiểu đường dẫn được 404.html chuyển về dạng ?to=...
+   Tạo link nhanh tại: tao-link.html
    ========================================================= */
 
 const $ = (sel) => document.querySelector(sel);
@@ -30,7 +38,20 @@ const pad = (n) => String(n).padStart(2, "0");
 const WEEKDAYS = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
 
 const eventDate = new Date(INVITE.eventStart);
-const guest = (new URLSearchParams(location.search).get("to") || "").trim() || INVITE.defaultGuest;
+
+function readGuest() {
+  const raw = (new URLSearchParams(location.search).get("to") || "").trim();
+  if (!raw) return INVITE.defaultGuest;
+  const name = raw.replace(/[-_+]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+  // Đổi địa chỉ trên thanh URL về dạng đẹp: /le-tot-nghiep/Anh-Minh
+  if (location.protocol.startsWith("http")) {
+    try {
+      history.replaceState(null, "", name.split(" ").map(encodeURIComponent).join("-"));
+    } catch (_) {}
+  }
+  return name;
+}
+const guest = readGuest();
 
 /* ---------- Đổ dữ liệu ---------- */
 function fillContent() {
@@ -45,6 +66,8 @@ function fillContent() {
   $("#event-address").textContent = INVITE.address;
   $("#message").textContent = INVITE.message;
   $("#btn-map").href = INVITE.mapUrl;
+  $("#contact-link").href = `tel:${INVITE.contactPhone}`;
+  $("#contact-phone").textContent = INVITE.contactPhone.replace(/(\d{4})(\d{3})(\d+)/, "$1 $2 $3");
 
   $("#event-time").textContent = `${pad(eventDate.getHours())}:${pad(eventDate.getMinutes())}`;
   $("#event-date").textContent =
