@@ -17,6 +17,29 @@ const INVITE = {
 
   contactPhone: "0917669258",
 
+  // Nơi gửi xe, xếp theo thứ tự ưu tiên
+  parking: [
+    {
+      name: "Trường Đại học Sư phạm TP.HCM",
+      note: "Nên gửi ở đây nhất",
+      tag: "Ưu tiên",
+      tone: "good",
+      query: "Trường Đại học Sư phạm TP.HCM, An Dương Vương, TP. Hồ Chí Minh",
+    },
+    {
+      name: "Nowzone",
+      note: "Đi bộ khoảng 100m tới trường",
+      query: "Nowzone Nguyễn Văn Cừ, TP. Hồ Chí Minh",
+    },
+    {
+      name: "Trường Đại học Khoa học Tự nhiên",
+      note: "Bãi xe trong trường rất đông, nên hạn chế",
+      tag: "Rất đông",
+      tone: "warn",
+      query: "Trường Đại học Khoa học Tự nhiên, 227 Nguyễn Văn Cừ, TP. Hồ Chí Minh",
+    },
+  ],
+
   message:
     "Sự hiện diện của bạn là niềm vinh hạnh và là món quà ý nghĩa nhất đối với mình trong ngày đặc biệt này.",
 
@@ -62,6 +85,31 @@ function fillContent() {
   $("#btn-map").href = INVITE.mapUrl;
   $("#contact-link").href = `tel:${INVITE.contactPhone}`;
   $("#contact-phone").textContent = INVITE.contactPhone.replace(/(\d{4})(\d{3})(\d+)/, "$1 $2 $3");
+
+  const list = $("#parking-list");
+  list.innerHTML = "";
+  INVITE.parking.forEach((p) => {
+    const li = document.createElement("li");
+    const head = document.createElement("div");
+    head.className = "p-head";
+    const a = document.createElement("a");
+    a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.query);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = p.name;
+    head.appendChild(a);
+    if (p.tag) {
+      const tag = document.createElement("span");
+      tag.className = `p-tag ${p.tone || ""}`;
+      tag.textContent = p.tag;
+      head.appendChild(tag);
+    }
+    const note = document.createElement("p");
+    note.className = "d-sub";
+    note.textContent = p.note;
+    li.append(head, note);
+    list.appendChild(li);
+  });
 
   const endDate = new Date(eventDate.getTime() + INVITE.durationHours * 3600 * 1000);
   const hm = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;

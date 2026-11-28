@@ -313,6 +313,27 @@ canvas#sky { z-index: 0; }
 .d-value { font-weight: 600; color: var(--navy-800); margin-top: 2px; }
 .d-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
+.parking { align-items: flex-start; }
+.parking:hover { transform: none; border-color: var(--blue-100); }
+.parking-body { flex: 1; min-width: 0; }
+.parking-list { list-style: none; counter-reset: p; margin-top: 8px; display: grid; gap: 10px; }
+.parking-list li { counter-increment: p; position: relative; padding-left: 30px; }
+.parking-list li::before {
+  content: counter(p);
+  position: absolute; left: 0; top: 1px;
+  width: 20px; height: 20px;
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 600;
+  color: var(--white);
+  background: var(--blue-500);
+}
+.p-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.p-head a { font-weight: 600; color: var(--navy-800); text-decoration: none; border-bottom: 1px dashed var(--blue-200); }
+.p-head a:hover { color: var(--blue-600); border-color: var(--blue-500); }
+.p-tag { font-size: 11px; font-weight: 600; padding: 2px 8px; letter-spacing: .02em; }
+.p-tag.good { background: #dff5ea; color: #137a4b; }
+.p-tag.warn { background: #fdecea; color: #b42318; }
+
 .countdown {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
