@@ -269,21 +269,32 @@ canvas#sky { z-index: 0; }
 }
 .grad-name {
   font-family: var(--font-script);
-  font-size: clamp(38px, 10vw, 50px);
+  font-size: clamp(30px, 9vw, 50px);
   font-weight: 700;
+  white-space: nowrap;
   color: var(--navy-700);
   line-height: 1.2;
   margin: 2px 0 6px;
 }
 
+.graduate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 16px);
+}
 .grad-photo {
-  margin: 22px 0 0;
-  padding: 6px;
+  flex: none;
+  width: clamp(64px, 18vw, 92px);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 25% 45%;   /* lấy phần có người trong ảnh */
+  padding: 3px;
   background: #fff;
   border: 1px solid var(--gold);
-  box-shadow: 0 14px 32px rgba(15, 53, 119, .18);
+  box-shadow: 0 8px 20px rgba(15, 53, 119, .18);
 }
-.grad-photo img { display: block; width: 100%; height: auto; }
 
 .details {
   display: grid;
