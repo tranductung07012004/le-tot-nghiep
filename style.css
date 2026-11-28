@@ -276,6 +276,15 @@ canvas#sky { z-index: 0; }
   margin: 2px 0 6px;
 }
 
+.grad-photo {
+  margin: 22px 0 0;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--gold);
+  box-shadow: 0 14px 32px rgba(15, 53, 119, .18);
+}
+.grad-photo img { display: block; width: 100%; height: auto; }
+
 .details {
   display: grid;
   grid-template-columns: 1fr 1fr;
