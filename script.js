@@ -58,7 +58,7 @@ function fillContent() {
   $("#signature").textContent = INVITE.signature;
   $("#event-venue").textContent = INVITE.venue;
   $("#event-address").textContent = INVITE.address;
-  $("#message").textContent = INVITE.message;
+  $("#sign-guest").textContent = guest === INVITE.defaultGuest ? "bạn" : guest;
   $("#btn-map").href = INVITE.mapUrl;
   $("#contact-link").href = `tel:${INVITE.contactPhone}`;
   $("#contact-phone").textContent = INVITE.contactPhone.replace(/(\d{4})(\d{3})(\d+)/, "$1 $2 $3");
