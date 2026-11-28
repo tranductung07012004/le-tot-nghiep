@@ -37,16 +37,15 @@ const INVITE = {
     },
   ],
 
-  defaultGuest: "Bạn",      // tên hiển thị khi link không có tên
-  defaultPronoun: "bạn",    // xưng hô khi link không có xưng hô
+  defaultPronoun: "bạn",    // dùng khi link không có tên lẫn xưng hô
 };
 /* =========================================================
-   Cá nhân hóa qua link:   .../le-tot-nghiep/<Tên>/<xưng-hô>
-     .../le-tot-nghiep/Anh-Minh/anh
-       -> "Trân trọng kính mời Anh Minh", "Anh có một lời mời...",
-          "Rất mong được gặp anh"
-     .../le-tot-nghiep/Anh-Minh        (xưng hô mặc định: "bạn")
-     .../le-tot-nghiep/?to=Anh-Minh&x=anh   (kiểu query cũng được)
+   Cá nhân hóa qua link:   .../le-tot-nghiep/<xưng-hô>/<Tên>
+     .../le-tot-nghiep/anh/khoi-nguyen
+       -> "Anh Khôi Nguyên có một lời mời...", "Trân trọng kính mời Anh Khôi Nguyên",
+          "Rất mong được gặp anh Khôi Nguyên"
+     .../le-tot-nghiep/khoi            (chỉ có tên: "Khôi")
+     .../le-tot-nghiep/?x=anh&to=khoi  (kiểu query cũng được)
    Dấu - thay cho khoảng trắng. 404.html chuyển kiểu đường dẫn về kiểu query.
    Tạo link nhanh tại: tao-link.html
    ========================================================= */
@@ -66,34 +65,31 @@ function readGuest() {
   const slug = (s) => s.split(" ").map(encodeURIComponent).join("-");
   const name = titleCase(clean(q.get("to")));
   const pronoun = clean(q.get("x")).toLowerCase();
-  // Đổi địa chỉ trên thanh URL về dạng đẹp: /le-tot-nghiep/Anh-Minh/anh
-  if (name && location.protocol.startsWith("http")) {
+  // Đổi địa chỉ trên thanh URL về dạng đẹp: /le-tot-nghiep/anh/Khôi
+  if ((name || pronoun) && location.protocol.startsWith("http")) {
     try {
       // Giữ gốc cho đường dẫn tương đối (logo, favicon) trước khi đổi URL
       const base = document.createElement("base");
       base.href = location.origin + location.pathname;
       document.head.prepend(base);
-      history.replaceState(null, "", slug(name) + (pronoun ? "/" + slug(pronoun) : ""));
+      history.replaceState(null, "", [pronoun, name].filter(Boolean).map(slug).join("/"));
     } catch (_) {}
   }
-  return {
-    name: name || (pronoun ? capitalize(pronoun) : INVITE.defaultGuest),
-    pronoun: pronoun || INVITE.defaultPronoun,
-    // "… có một lời mời đặc biệt": xưng hô nếu có, không thì dùng tên
-    hint: pronoun ? capitalize(pronoun) : name || capitalize(INVITE.defaultPronoun),
-  };
+  // "anh Khôi" (giữa câu) / "Anh Khôi" (đầu câu, tiêu đề)
+  const full = [pronoun, name].filter(Boolean).join(" ") || INVITE.defaultPronoun;
+  return { inSentence: full, title: capitalize(full) };
 }
 const guest = readGuest();
 
 /* ---------- Đổ dữ liệu ---------- */
 function fillContent() {
-  $("#guest-name").textContent = guest.name;
-  $("#hint-guest").textContent = guest.hint;
+  $("#guest-name").textContent = guest.title;
+  $("#hint-guest").textContent = guest.title;
   $("#grad-name").textContent = INVITE.graduateName;
   $("#signature").textContent = INVITE.signature;
   $("#event-venue").textContent = INVITE.venue;
   $("#event-address").textContent = INVITE.address;
-  $("#sign-guest").textContent = guest.pronoun;
+  $("#sign-guest").textContent = guest.inSentence;
   $("#contact-link").href = `tel:${INVITE.contactPhone}`;
   $("#contact-phone").textContent = INVITE.contactPhone.replace(/(\d{4})(\d{3})(\d+)/, "$1 $2 $3");
 
