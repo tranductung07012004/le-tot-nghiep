@@ -2,8 +2,8 @@
    CHỈNH THÔNG TIN THIỆP TẠI ĐÂY
    ========================================================= */
 const INVITE = {
-  graduateName: "Nguyễn Văn A",
-  signature: "Văn A",                         // tên ký cuối thiệp
+  graduateName: "Trần Đức Tùng",
+  signature: "Đức Tùng",                        // tên ký cuối thiệp
   major: "Ngành Công nghệ Thông tin",
   school: "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM",
   classOf: "Khóa 2022 – 2026",
