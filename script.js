@@ -69,8 +69,6 @@ function fillContent() {
   $("#event-date").textContent =
     `${WEEKDAYS[eventDate.getDay()]}, ${pad(eventDate.getDate())}/${pad(eventDate.getMonth() + 1)}/${eventDate.getFullYear()}`;
 
-  const words = INVITE.graduateName.trim().split(/\s+/);
-  $("#seal-initial").textContent = (words[words.length - 1] || "A")[0].toUpperCase();
 
   document.title = `Thiệp mời tốt nghiệp – ${INVITE.graduateName}`;
 }
