@@ -4,13 +4,12 @@
 const INVITE = {
   graduateName: "Trần Đức Tùng",
   signature: "Đức Tùng",                        // tên ký cuối thiệp
-  major: "Ngành Công nghệ Thông tin",
   school: "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM",
   classOf: "Khóa 2022 – 2026",
 
   // Thời gian sự kiện (định dạng YYYY-MM-DDTHH:mm, giờ Việt Nam)
-  eventStart: "2026-12-20T08:00",
-  durationHours: 3,
+  eventStart: "2026-12-20T09:00",
+  durationHours: 2,                           // 09:00 – 11:00
 
   venue: "Trường Đại học Khoa học Tự nhiên",
   address: "227 Nguyễn Văn Cừ, Phường Chợ Quán (Quận 5 cũ), TP. Hồ Chí Minh",
@@ -58,7 +57,6 @@ function fillContent() {
   $("#guest-name").textContent = guest;
   $("#guest-line-env").textContent = guest !== INVITE.defaultGuest ? `Gửi ${guest}` : "";
   $("#grad-name").textContent = INVITE.graduateName;
-  $("#grad-major").textContent = INVITE.major;
   $("#grad-school").textContent = INVITE.school;
   $("#class-of").textContent = INVITE.classOf;
   $("#signature").textContent = INVITE.signature;
@@ -69,7 +67,9 @@ function fillContent() {
   $("#contact-link").href = `tel:${INVITE.contactPhone}`;
   $("#contact-phone").textContent = INVITE.contactPhone.replace(/(\d{4})(\d{3})(\d+)/, "$1 $2 $3");
 
-  $("#event-time").textContent = `${pad(eventDate.getHours())}:${pad(eventDate.getMinutes())}`;
+  const endDate = new Date(eventDate.getTime() + INVITE.durationHours * 3600 * 1000);
+  const hm = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  $("#event-time").textContent = `${hm(eventDate)} – ${hm(endDate)}`;
   $("#event-date").textContent =
     `${WEEKDAYS[eventDate.getDay()]}, ${pad(eventDate.getDate())}/${pad(eventDate.getMonth() + 1)}/${eventDate.getFullYear()}`;
 
@@ -93,7 +93,6 @@ function setupEnvelope() {
     setTimeout(() => {
       screen.classList.add("hidden");
       $("#card").classList.remove("hidden");
-      $("#confetti-btn").classList.remove("hidden");
       window.scrollTo(0, 0);
       observeReveal();
       burstConfetti();
@@ -329,4 +328,3 @@ startCountdown();
 setupCalendar();
 setupRSVP();
 startSky();
-$("#confetti-btn").addEventListener("click", () => burstConfetti(150));

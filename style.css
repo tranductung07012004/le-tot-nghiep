@@ -223,9 +223,9 @@ canvas#confetti { z-index: 50; }
 
 .school-logo {
   display: block;
-  width: 110px;
+  width: 96px;
   height: auto;
-  margin: 0 auto 14px;
+  margin: 22px auto 0;
 }
 
 .eyebrow {
@@ -294,7 +294,7 @@ canvas#confetti { z-index: 50; }
   margin: 6px 0;
 }
 .major { color: var(--blue-600); font-weight: 500; }
-.school { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.school { color: var(--blue-600); font-weight: 500; margin-top: 4px; }
 
 .details {
   display: grid;
