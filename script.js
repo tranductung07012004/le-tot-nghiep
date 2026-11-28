@@ -68,6 +68,10 @@ function readGuest() {
   // Đổi địa chỉ trên thanh URL về dạng đẹp: /le-tot-nghiep/Anh-Minh/anh
   if (name && location.protocol.startsWith("http")) {
     try {
+      // Giữ gốc cho đường dẫn tương đối (logo, favicon) trước khi đổi URL
+      const base = document.createElement("base");
+      base.href = location.origin + location.pathname;
+      document.head.prepend(base);
       history.replaceState(null, "", slug(name) + (pronoun ? "/" + slug(pronoun) : ""));
     } catch (_) {}
   }
@@ -239,7 +243,8 @@ function startSky() {
 }
 
 /* ---------- Khởi chạy ---------- */
-fillContent();
+// Nút mở thiệp gắn trước, để lỗi ở phần khác không làm kẹt thiệp
 setupEnvelope();
-startCountdown();
-startSky();
+[fillContent, startCountdown, startSky].forEach((fn) => {
+  try { fn(); } catch (e) { console.error(e); }
+});
