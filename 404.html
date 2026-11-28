@@ -9,13 +9,16 @@
   </style>
   <script>
     // GitHub Pages trả về file này cho mọi đường dẫn không tồn tại,
-    // ví dụ /le-tot-nghiep/Anh-Minh  ->  /le-tot-nghiep/?to=Anh-Minh
+    // ví dụ /le-tot-nghiep/Anh-Minh/anh  ->  /le-tot-nghiep/?to=Anh-Minh&x=anh
     (function () {
       var parts = location.pathname.split("/").filter(Boolean);
       var isProjectSite = /\.github\.io$/.test(location.hostname) && parts.length > 0;
       var base = isProjectSite ? "/" + parts[0] + "/" : "/";
-      var slug = (isProjectSite ? parts.slice(1) : parts).join(" ");
-      var target = base + (slug ? "?to=" + slug : "");
+      var rest = isProjectSite ? parts.slice(1) : parts;
+      var query = [];
+      if (rest[0]) query.push("to=" + rest[0]);
+      if (rest[1]) query.push("x=" + rest[1]);
+      var target = base + (query.length ? "?" + query.join("&") : "");
       location.replace(target);
     })();
   </script>

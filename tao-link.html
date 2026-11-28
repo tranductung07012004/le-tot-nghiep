@@ -32,9 +32,9 @@
   <main class="tool">
     <div class="panel">
       <h1>Tạo link mời</h1>
-      <p class="lead">Mỗi dòng một tên khách. Bấm “Sao chép” rồi gửi link cho từng người.</p>
+      <p class="lead">Mỗi dòng một khách, dạng <b>Tên, xưng hô</b> (xưng hô bỏ trống = “bạn”). Bấm “Sao chép” rồi gửi link.</p>
       <label for="names">Danh sách khách mời</label>
-      <textarea id="names" placeholder="Anh Minh&#10;Chị Lan&#10;Thầy Hùng"></textarea>
+      <textarea id="names" placeholder="Anh Minh, anh&#10;Chị Lan, chị&#10;Thầy Hùng, thầy&#10;Huy"></textarea>
       <ul class="list" id="list"></ul>
       <p class="empty" id="empty">Nhập tên để tạo link.</p>
     </div>
@@ -47,15 +47,17 @@
     const empty = document.getElementById("empty");
 
     function render() {
-      const names = box.value.split("\n").map((s) => s.trim()).filter(Boolean);
+      const names = box.value.split("\n").map((s) => s.trim()).filter(Boolean)
+        .map((line) => { const [n, x = ""] = line.split(","); return { n: n.trim(), x: x.trim() }; })
+        .filter((g) => g.n);
       list.innerHTML = "";
       empty.hidden = names.length > 0;
-      names.forEach((name) => {
-        const url = base + encodeURI(slugify(name));
+      names.forEach(({ n: name, x }) => {
+        const url = base + encodeURI(slugify(name)) + (x ? "/" + encodeURI(slugify(x.toLowerCase())) : "");
         const li = document.createElement("li");
         li.className = "row";
         li.innerHTML = '<div class="info"><div class="name"></div><a target="_blank" rel="noopener"></a></div><button type="button">Sao chép</button>';
-        li.querySelector(".name").textContent = name;
+        li.querySelector(".name").textContent = name + " · xưng “" + (x ? x.toLowerCase() : "bạn") + "”";
         const a = li.querySelector("a");
         a.href = url;
         a.textContent = decodeURI(url);
