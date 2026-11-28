@@ -6,8 +6,8 @@ const INVITE = {
   signature: "Đức Tùng",                        // tên ký cuối thiệp
 
   // Thời gian sự kiện (định dạng YYYY-MM-DDTHH:mm, giờ Việt Nam)
-  eventStart: "2026-12-06T09:00",
-  durationHours: 2,                           // 09:00 – 11:00 (hiển thị giờ kết thúc)
+  eventStart: "2026-12-06T10:30",
+  durationHours: 1.5,                         // 10:30 – 12:00 (hiển thị giờ kết thúc)
 
   venue: "Trường Đại học Khoa học Tự nhiên",
   address: "227 Nguyễn Văn Cừ, Phường Chợ Quán (Quận 5 cũ), TP. Hồ Chí Minh",
