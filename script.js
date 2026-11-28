@@ -90,7 +90,6 @@ function fillContent() {
   $("#event-venue").textContent = INVITE.venue;
   $("#event-address").textContent = INVITE.address;
   $("#sign-guest").textContent = guest.inSentence;
-  $("#contact-link").href = `tel:${INVITE.contactPhone}`;
   $("#contact-phone").textContent = INVITE.contactPhone.replace(/(\d{4})(\d{3})(\d+)/, "$1 $2 $3");
 
   const list = $("#parking-list");

@@ -281,15 +281,13 @@ canvas#sky { z-index: 0; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 3vw, 16px);
+  flex-wrap: wrap;
+  gap: 12px clamp(12px, 3vw, 16px);
 }
 .grad-photo {
   flex: none;
-  width: clamp(64px, 18vw, 92px);
-  height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: 25% 45%;   /* lấy phần có người trong ảnh */
+  width: clamp(104px, 30vw, 160px);
+  height: auto;               /* giữ nguyên tỉ lệ ảnh, không cắt */
   padding: 3px;
   background: #fff;
   border: 1px solid var(--gold);
@@ -335,7 +333,6 @@ canvas#sky { z-index: 0; }
   transition: background .2s ease;
 }
 .contact-half + .contact-half { border-left: 1px solid var(--blue-100); }
-a.contact-half[href]:hover { background: var(--blue-100); }
 .fb-text { font-size: 14px; font-weight: 500; color: var(--navy-800); line-height: 1.4; }
 .d-icon {
   flex: none;
