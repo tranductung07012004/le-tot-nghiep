@@ -206,13 +206,6 @@ canvas#sky { z-index: 0; }
 .corner.bl { bottom: 20px; left: 20px; border-right: 0; border-top: 0; }
 .corner.br { bottom: 20px; right: 20px; border-left: 0; border-top: 0; }
 
-.school-logo {
-  display: block;
-  width: 96px;
-  height: auto;
-  margin: 22px auto 0;
-}
-
 .eyebrow {
   letter-spacing: .3em;
   text-transform: uppercase;
@@ -283,15 +276,6 @@ canvas#sky { z-index: 0; }
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px clamp(12px, 3vw, 16px);
-}
-.grad-photo {
-  flex: none;
-  width: clamp(104px, 30vw, 160px);
-  height: auto;               /* giữ nguyên tỉ lệ ảnh, không cắt */
-  padding: 3px;
-  background: #fff;
-  border: 1px solid var(--gold);
-  box-shadow: 0 8px 20px rgba(15, 53, 119, .18);
 }
 
 .details {
